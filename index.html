@@ -4,26 +4,94 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aidan's CSCI 3150 Portal</title>
+    <style>
+        .sr-only {
+            position: absolute;
+            width: 1px; height: 1px;
+            margin: -1px; padding: 0; border: 0;
+            clip: rect(0, 0, 0, 0);
+            overflow: hidden;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -4rem;
+            left: 1rem;
+            padding: .75rem 1.25rem;
+            background: #123a52;
+            color: #fff;
+            transition: top .2s;
+        }
+        .skip-link:focus { top: 0; }
+
+        body {
+            max-width: 65rem;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            color: #1b1f24;
+            font: 1.125rem/1.7 system-ui, sans-serif;
+        }
+        h1 { margin-bottom: .25rem; }
+        a { color: #0f5673; }
+        :focus-visible { outline: 3px solid #b4531a; outline-offset: 2px; }
+
+        /* Navigation bar: flexbox, wraps instead of overflowing */
+        nav { margin-top: 1.5rem; padding: 1rem; background: #eef2f5; }
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .75rem 2rem;
+            margin: 0; padding: 0;
+            list-style: none;
+        }
+        .pending { color: #4a5159; }
+
+        /* About me: grid, stacks on narrow screens */
+        .about { display: grid; gap: 1.5rem 2rem; }
+        .about h2 { grid-column: 1 / -1; margin-bottom: 0; }
+        .about img { width: 100%; height: auto; }
+        .about p { margin: 0; }
+        @media (min-width: 46rem) {
+            .about { grid-template-columns: 14rem 1fr; align-items: start; }
+        }
+    </style>
 </head>
 <body>
-    <h1>Class Portal</h1>
-    <p>Aidan Coughlin</p>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <nav>
-        <ul>
-            <li id="wikipedia-recode">
-                <a href="wikipedia-recode/">Wikipedia Recode: Toby Fox</a>
-            </li>
-            <li id="deltarune-recode">
-                <a href="wikipedia-recode-2/">Semantic Recode: Deltarune</a>
-            </li>
-            <li><a href="#">Assignment 3</a></li>
-        </ul>
-    </nav>
+    <header>
+        <h1>Class Portal</h1>
+        <p>Aidan Coughlin</p>
 
-    <section>
-        <h2>About Me</h2>
-        <p>Hi, I'm Aidan. I'm interested in designing user experiences and interactions that transform complex systems into elegant, approachable solutions. I'm currently studying Information Science at CU Boulder, with a minor in Computer Science. Previously, I've interned with Concentrix to develop internal software tools to boost productivity. Before that, I had a minor role coding for CU's Hyperloop competition team. I spend my time free diving, baking, and snowboarding.</p>
-    </section>
+        <nav aria-labelledby="projects-heading">
+            <h2 id="projects-heading" class="sr-only">Coding projects</h2>
+            <ul>
+                <li id="wikipedia-recode">
+                    <a href="wikipedia-recode/">Lab #2 &mdash; Coding &amp; Posting a Web Page: The Basics</a>
+                </li>
+                <li id="deltarune-recode">
+                    <a href="wikipedia-recode-2/">Lab #2, Part 2 &mdash; Semantic Recode: Deltarune</a>
+                </li>
+                <li id="screenreader-site">
+                    <a href="screenreader-site.html">Lab #3 &mdash; Tables, Forms, Tabbed Browsing, and Screen Reading</a>
+                </li>
+                <li id="lab-4">
+                    <a>Lab #4 &mdash; Accessible CSS Layout</a> <span class="pending">(in progress)</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="about">
+            <h2>About Me</h2>
+
+            <img src="images/aidan.jpg"
+                 alt="Aidan Coughlin."
+                 width="400" height="400">
+
+            <p>Hi, I'm Aidan. I'm interested in designing user experiences and interactions that transform complex systems into elegant, approachable solutions. I'm currently studying Information Science at CU Boulder, with a minor in Computer Science. Previously, I've interned with Concentrix to develop internal software tools to boost productivity. Before that, I had a minor role coding for CU's Hyperloop competition team. I spend my time free diving, baking, and snowboarding.</p>
+        </section>
+    </main>
 </body>
 </html>

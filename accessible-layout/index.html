@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An introduction to freediving: the dive reflex, equalization, competitive disciplines, and the safety rules that make the sport survivable.">
+    <title>Freediving &mdash; Accessible CSS Layout</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+    <h1>Freediving</h1>
+    <p>Going down on a single breath, and coming back up on purpose.</p>
+</header>
+
+<nav aria-labelledby="nav-heading">
+    <h2 id="nav-heading" class="sr-only">Sections of this page</h2>
+    <ul>
+        <li><a href="#main">Overview</a></li>
+        <li><a href="#reflex">The dive reflex</a></li>
+        <li><a href="#equalizing">Equalizing</a></li>
+        <li><a href="#safety">Safety</a></li>
+    </ul>
+</nav>
+
+<main id="main">
+    <h2>What freediving is</h2>
+
+    <p>Freediving is breath-hold diving: no tank, no regulator, no bubbles. A diver
+        takes one breath at the surface and descends on it, then returns on whatever is
+        left. Stripped of equipment, the limits of the sport are physiological rather
+        than mechanical, which is what makes it interesting and what makes it
+        dangerous.</p>
+
+    <p>Most people's first assumption is that the hard part is lung capacity. It
+        matters, but the larger variables are relaxation, efficient movement, and
+        tolerance for the discomfort of rising carbon dioxide. A tense diver burns
+        oxygen on nothing. Training is as much about staying calm while your body insists
+        you breathe as it is about fitness.</p>
+
+    <section id="reflex">
+        <h3>The mammalian dive reflex</h3>
+
+        <p>Submerging the face in cool water triggers a set of involuntary responses
+            shared across air-breathing marine mammals. Heart rate drops, sometimes
+            substantially, which lowers oxygen consumption. Blood vessels in the arms and
+            legs constrict, concentrating oxygenated blood around the heart, lungs, and
+            brain. At depth, plasma shifts into the chest cavity, filling the space that
+            compressed lungs would otherwise leave and helping the chest resist being
+            crushed.</p>
+
+        <p>None of this is something a diver does. It is something that happens, and
+            training largely consists of learning not to interfere with it.</p>
+    </section>
+
+    <section id="equalizing">
+        <h3>Equalizing</h3>
+
+        <p>Pressure doubles in the first ten meters, and the air spaces in a diver's head
+            have to be topped up as they compress or the pressure differential becomes
+            painful and then injurious. On land most people equalize with a Valsalva
+            maneuver, pushing air up by tensing the diaphragm. It works at shallow depths
+            and stops working below them.</p>
+
+        <p>The Frenzel technique uses the tongue and throat as a piston instead, which
+            requires no diaphragm involvement and still functions when the lungs are too
+            compressed to supply air. Learning it is usually the step that separates a
+            diver who stalls out at fifteen meters from one who keeps descending.</p>
+    </section>
+</main>
+
+<aside id="safety" class="aside-safety" aria-labelledby="safety-heading">
+    <h2 id="safety-heading">Never dive alone</h2>
+
+    <p>Freediving fatalities are overwhelmingly solo fatalities. The sport is survivable
+        because of a small set of non-negotiable practices:</p>
+
+    <ul>
+        <li><strong>One up, one down.</strong> One diver descends while the other watches
+            from the surface. Never both at once.</li>
+        <li><strong>Meet the diver on ascent.</strong> A buddy drops to meet them for the
+            last stretch and stays with them for thirty seconds after they surface, which
+            is when blackouts happen.</li>
+        <li><strong>Do not hyperventilate.</strong> Over-breathing before a dive lowers
+            carbon dioxide without adding meaningful oxygen, which delays the urge to
+            breathe past the point where you would otherwise still be conscious.</li>
+        <li><strong>Weight yourself buoyant.</strong> You should float at the surface with
+            empty lungs, so that an unconscious body rises rather than sinks.</li>
+        <li><strong>Never freedive after scuba.</strong> Repeated breath-hold descents on
+            a nitrogen-loaded body invite decompression sickness.</li>
+    </ul>
+
+    <p>Loss of motor control and shallow water blackout both arrive without warning and
+        without any sensation that something is wrong. That is precisely why the buddy
+        system is not optional.</p>
+</aside>
+
+<aside class="aside-disciplines" aria-labelledby="disciplines-heading">
+    <h2 id="disciplines-heading">Competitive disciplines</h2>
+
+    <dl>
+        <dt>Constant Weight (CWT)</dt>
+        <dd>Descend and ascend under your own power with a monofin, using the line only
+            as a guide.</dd>
+
+        <dt>Constant Weight Bifins (CWTB)</dt>
+        <dd>The same, with conventional paired fins.</dd>
+
+        <dt>Free Immersion (FIM)</dt>
+        <dd>No fins. The diver pulls down and back up along the rope by hand.</dd>
+
+        <dt>Static Apnea (STA)</dt>
+        <dd>Holding the breath face-down in a pool without moving. Pure duration.</dd>
+
+        <dt>Dynamic Apnea (DYN)</dt>
+        <dd>Horizontal distance covered underwater in a pool on one breath.</dd>
+    </dl>
+</aside>
+
+<footer>
+    <p>Built by Aidan Coughlin. <a href="../index.html">Back to class portal</a></p>
+</footer>
+
+</body>
+</html>

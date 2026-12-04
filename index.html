@@ -1,97 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aidan's CSCI 3150 Portal</title>
-    <style>
-        .sr-only {
-            position: absolute;
-            width: 1px; height: 1px;
-            margin: -1px; padding: 0; border: 0;
-            clip: rect(0, 0, 0, 0);
-            overflow: hidden;
-        }
-
-        .skip-link {
-            position: absolute;
-            top: -4rem;
-            left: 1rem;
-            padding: .75rem 1.25rem;
-            background: #123a52;
-            color: #fff;
-            transition: top .2s;
-        }
-        .skip-link:focus { top: 0; }
-
-        body {
-            max-width: 65rem;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-            color: #1b1f24;
-            font: 1.125rem/1.7 system-ui, sans-serif;
-        }
-        h1 { margin-bottom: .25rem; }
-        a { color: #0f5673; }
-        :focus-visible { outline: 3px solid #b4531a; outline-offset: 2px; }
-
-        /* Navigation bar: flexbox, wraps instead of overflowing */
-        nav { margin-top: 1.5rem; padding: 1rem; background: #eef2f5; }
-        nav ul {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .75rem 2rem;
-            margin: 0; padding: 0;
-            list-style: none;
-        }
-        .pending { color: #4a5159; }
-
-        /* About me: grid, stacks on narrow screens */
-        .about { display: grid; gap: 1.5rem 2rem; }
-        .about h2 { grid-column: 1 / -1; margin-bottom: 0; }
-        .about img { width: 100%; height: auto; }
-        .about p { margin: 0; }
-        @media (min-width: 46rem) {
-            .about { grid-template-columns: 14rem 1fr; align-items: start; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aidan Coughlin — CSCI 3150 Class Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip" href="#main">Skip to main content</a>
 
-    <header>
-        <h1>Class Portal</h1>
-        <p>Aidan Coughlin</p>
+  <header>
+    <h1>Aidan Coughlin</h1>
+    <p>CSCI 3150 class portal</p>
+  </header>
 
-        <nav aria-labelledby="projects-heading">
-            <h2 id="projects-heading" class="sr-only">Coding projects</h2>
-            <ul>
-                <li id="wikipedia-recode">
-                    <a href="wikipedia-recode/">Lab #2 &mdash; Coding &amp; Posting a Web Page: The Basics</a>
-                </li>
-                <li id="deltarune-recode">
-                    <a href="wikipedia-recode-2/">Lab #2, Part 2 &mdash; Semantic Recode: Deltarune</a>
-                </li>
-                <li id="screenreader-site">
-                    <a href="screenreader-site.html">Lab #3 &mdash; Tables, Forms, Tabbed Browsing, and Screen Reading</a>
-                </li>
-                <li id="lab-4">
-                    <a>Lab #4 &mdash; Accessible CSS Layout</a> <span class="pending">(in progress)</span>
-                </li>
-            </ul>
-        </nav>
-    </header>
+  <nav aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Coding projects</h2>
+    <ul>
+      <li id="wikipedia-recode">
+        <a href="wikipedia-recode/">
+          <span class="num">Lab #2, Part 1</span>
+          <span class="title">Coding &amp; Posting a Web Page: The Basics</span>
+        </a>
+      </li>
+      <li id="deltarune-recode">
+        <a href="wikipedia-recode-2/">
+          <span class="num">Lab #2, Part 2</span>
+          <span class="title">Semantic Recode: Deltarune</span>
+        </a>
+      </li>
+      <li id="screenreader-site">
+        <a href="screenreader-site.html">
+          <span class="num">Lab #3</span>
+          <span class="title">Tables, Forms, Tabbed Browsing, and Screen Reading</span>
+        </a>
+      </li>
+      <li id="lab-4">
+        <a href="accessible-layout/">
+          <span class="num">Lab #4</span>
+          <span class="title">Accessible CSS Layout</span>
+        </a>
+      </li>
+      <li id="final-project">
+        <a href="final-project/">
+          <span class="num">Final Project</span>
+          <span class="title">Universal Design Website</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
 
-    <main id="main">
-        <section class="about">
-            <h2>About Me</h2>
-
-            <img src="images/aidan.jpg"
-                 alt="Aidan Coughlin."
-                 width="400" height="400">
-
-            <p>Hi, I'm Aidan. I'm interested in designing user experiences and interactions that transform complex systems into elegant, approachable solutions. I'm currently studying Information Science at CU Boulder, with a minor in Computer Science. Previously, I've interned with Concentrix to develop internal software tools to boost productivity. Before that, I had a minor role coding for CU's Hyperloop competition team. I spend my time free diving, baking, and snowboarding.</p>
-        </section>
-    </main>
+  <main id="main">
+    <section class="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About me</h2>
+      <img src="images/aidan.jpg"
+           alt="Aidan smiling, with shoulder-length brown hair and a mustache, wearing a black jacket."
+           width="640" height="800">
+      <p>Hi, I'm Aidan. I'm interested in designing user experiences and interactions that transform complex systems into elegant, approachable solutions. I'm currently studying Information Science at CU Boulder, with a minor in Computer Science. Previously, I've interned with Concentrix to develop internal software tools to boost productivity. Before that, I had a minor role coding for CU's Hyperloop competition team. I spend my time free diving, baking, and snowboarding.</p>
+    </section>
+  </main>
 </body>
 </html>

@@ -24,11 +24,116 @@
   </header>
 
   <main id="main">
-    <h1>How</h1>
+    <h1>How do we create universal design?</h1>
+    <p class="lede">Most accessibility comes free with honest HTML. The rest is a handful of habits and a testing routine.</p>
+
+    <section aria-labelledby="semantic">
+      <h2 id="semantic">Semantic HTML</h2>
+      <p>Use elements for what they mean, not how they look. Landmarks let screen reader users jump around the page. Headings in order (<code>h1</code>, then <code>h2</code>, then <code>h3</code>) work as a table of contents. A real <code>&lt;button&gt;</code> is focusable and works with the keyboard for free. A clickable <code>&lt;div&gt;</code> does neither.</p>
+      <figure>
+        <pre><code>&lt;html lang="en"&gt;
+&lt;header&gt;…&lt;/header&gt;
+&lt;nav aria-label="Main"&gt;…&lt;/nav&gt;
+&lt;main id="main"&gt;
+  &lt;h1&gt;Page title&lt;/h1&gt;
+  &lt;section aria-labelledby="intro"&gt;
+    &lt;h2 id="intro"&gt;Section heading&lt;/h2&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;…&lt;/footer&gt;</code></pre>
+        <figcaption>A page skeleton with a language, landmarks, and labeled sections.</figcaption>
+      </figure>
+      <p>Every image needs an <code>alt</code> attribute that describes it, or <code>alt=""</code> if it’s purely decorative. When HTML has a more specific element, use it:</p>
+      <dl>
+        <dt><code>&lt;time datetime&gt;</code></dt>
+        <dd>Dates that machines can read</dd>
+        <dt><code>&lt;abbr title&gt;</code></dt>
+        <dd>Abbreviations with their full form</dd>
+        <dt><code>&lt;dfn&gt;</code> and <code>&lt;dl&gt;</code></dt>
+        <dd>Terms and their definitions</dd>
+        <dt><code>&lt;blockquote&gt;</code> and <code>&lt;cite&gt;</code></dt>
+        <dd>Quotes and their sources</dd>
+        <dt><code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code></dt>
+        <dd>Self-contained content with a caption</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="keyboard">
+      <h2 id="keyboard">Keyboard access and skip navigation</h2>
+      <p>Many people never touch a mouse. Everything clickable must be reachable with <kbd>Tab</kbd>, work with <kbd>Enter</kbd> or <kbd>Space</kbd>, and show a visible focus outline. Never remove the outline without replacing it.</p>
+      <p>A skip link is the first focusable thing on the page and jumps straight to the main content, so keyboard users don’t tab through the whole menu on every page. Press <kbd>Tab</kbd> at the top of this page to see it.</p>
+      <figure>
+        <pre><code>&lt;a class="skip" href="#main"&gt;Skip to main content&lt;/a&gt;
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; }</code></pre>
+        <figcaption>A skip link that stays hidden until it’s focused.</figcaption>
+      </figure>
+      <p>Links and buttons need text that makes sense on its own. Write “Read the WCAG overview,” not “click here.” Icon-only buttons need an accessible name, such as <code>aria-label</code>.</p>
+    </section>
+
+    <section aria-labelledby="tables-forms">
+      <h2 id="tables-forms">Accessible tables and forms</h2>
+      <p>Use tables for data, never for layout. Give each one a <code>&lt;caption&gt;</code>, mark header cells with <code>&lt;th&gt;</code>, and set <code>scope</code> so screen readers announce the right header with each cell.</p>
+      <figure>
+        <pre><code>&lt;table&gt;
+  &lt;caption&gt;WCAG conformance levels&lt;/caption&gt;
+  &lt;tr&gt;&lt;th scope="col"&gt;Level&lt;/th&gt;&lt;th scope="col"&gt;Meaning&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th scope="row"&gt;AA&lt;/th&gt;&lt;td&gt;The usual target&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+        <figcaption>A data table with a caption and scoped headers.</figcaption>
+      </figure>
+      <p>Every form input needs a <code>&lt;label&gt;</code> tied to it with <code>for</code> and <code>id</code>. Placeholder text isn’t a label, because it disappears as soon as you type. Group related controls in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>, and write error messages that say how to fix the problem.</p>
+      <figure>
+        <pre><code>&lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;input id="email" type="email" autocomplete="email" required&gt;</code></pre>
+        <figcaption>A labeled input that browsers can autofill.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="contrast">
+      <h2 id="contrast">Color contrast and legibility</h2>
+      <p>WCAG AA requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text (24px, or about 19px bold). Don’t rely on color alone to carry meaning. Pair it with text or an icon.</p>
+      <ul>
+        <li>Set body text at 16–18px, in <code>rem</code> so it scales with browser settings.</li>
+        <li>Use a line height of about 1.5 for paragraphs.</li>
+        <li>Keep lines to roughly 45–80 characters.</li>
+        <li>Make sure the page still works when zoomed to 200%.</li>
+      </ul>
+      <p>This site uses Atkinson Hyperlegible, a typeface designed for low-vision readers. Its text is 18.9:1 against the white background, and its links are 6.7:1.</p>
+    </section>
+
+    <section aria-labelledby="testing">
+      <h2 id="testing">Testing and validation</h2>
+      <p>Automated tools only catch some problems, so test with tools and by hand. Use this checklist before you publish.</p>
+      <form class="checklist">
+        <fieldset>
+          <legend>Before you publish</legend>
+          <label><input type="checkbox" name="check" value="validator"> No errors in the W3C HTML validator</label>
+          <label><input type="checkbox" name="check" value="wave"> No errors or contrast errors in WAVE</label>
+          <label><input type="checkbox" name="check" value="outline"> Headings in order, nothing “untitled” in the outline</label>
+          <label><input type="checkbox" name="check" value="keyboard"> Whole page usable with only the keyboard</label>
+          <label><input type="checkbox" name="check" value="screen-reader"> Read the page start to finish with a screen reader</label>
+          <label><input type="checkbox" name="check" value="zoom"> Layout holds at 200% zoom and phone width</label>
+        </fieldset>
+        <button type="reset">Clear checklist</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="tools" class="sources">
+      <h2 id="tools">Tools</h2>
+      <ul>
+        <li><a href="https://validator.w3.org/nu/">W3C Nu HTML Checker</a></li>
+        <li><a href="https://wave.webaim.org/">WAVE Web Accessibility Evaluation Tool</a></li>
+        <li><a href="https://webaim.org/resources/contrastchecker/">WebAIM Contrast Checker</a></li>
+        <li><a href="https://www.nvaccess.org/">NVDA screen reader (free, Windows)</a></li>
+        <li><a href="https://www.w3.org/WAI/tutorials/">W3C WAI Tutorials</a></li>
+      </ul>
+    </section>
   </main>
 
   <footer>
-    <p>Aidan Coughlin</p>
+    <p>Aidan Coughlin · <a href="../index.html">Class portal</a></p>
   </footer>
 </body>
 </html>

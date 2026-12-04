@@ -24,11 +24,106 @@
   </header>
 
   <main id="main">
-    <h1>Why</h1>
+    <h1>Why it matters</h1>
+    <p class="lede">The web was built to be for everyone. Right now, for millions of people, it isn’t.</p>
+
+    <figure class="quote">
+      <blockquote cite="https://www.w3.org/standards/webdesign/accessibility">
+        <p>Access by everyone regardless of disability is an essential aspect.</p>
+      </blockquote>
+      <figcaption>— <cite>Tim Berners-Lee</cite>, inventor of the World Wide Web, <time datetime="1997">1997</time></figcaption>
+    </figure>
+
+    <section aria-labelledby="robles">
+      <h2 id="robles">Guillermo Robles just wanted a pizza</h2>
+      <p>Guillermo Robles is blind and browses with a screen reader. He tried more than once to order a custom pizza on Domino’s website and app, and neither worked with his screen reader. Among the barriers he cited was missing alt text on images. So he sued under the <abbr title="Americans with Disabilities Act">ADA</abbr>.</p>
+      <ol class="timeline">
+        <li><time datetime="2016-09-01">Sept 2016</time> Robles files suit in federal court in California.</li>
+        <li><time datetime="2017-03">Mar 2017</time> The court dismisses the case, saying Domino’s didn’t have fair notice of what the ADA required online.</li>
+        <li><time datetime="2019-01-15">Jan 2019</time> The Ninth Circuit reverses: the ADA covers the website and app because they connect customers to Domino’s physical restaurants.</li>
+        <li><time datetime="2019-10-07">Oct 2019</time> The Supreme Court declines to hear Domino’s appeal.</li>
+        <li><time datetime="2021-06-23">June 2021</time> The court rules the website violates the ADA and orders it to meet WCAG 2.0.</li>
+        <li><time datetime="2022-06-06">June 2022</time> The two sides settle, six years after the case began.</li>
+      </ol>
+      <p>Six years in court, over barriers that take minutes to fix.</p>
+    </section>
+
+    <section aria-labelledby="state">
+      <h2 id="state">The web is still broken</h2>
+      <p>More than 1 in 4 U.S. adults, over 70 million people, reported a disability in 2022. Most of the web still isn’t built for them. Each year WebAIM tests the home pages of the top one million websites. In 2026, 95.9% had detectable <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> failures, with an average of 56.1 errors per page. The same six errors have topped the list for seven years, and automated tests can’t catch everything, so the real numbers are worse.</p>
+      <table>
+        <caption>Most common failures, WebAIM Million 2026</caption>
+        <thead>
+          <tr><th scope="col">Failure</th><th scope="col">Home pages</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Low contrast text</th><td>83.9%</td></tr>
+          <tr><th scope="row">Missing image alt text</th><td>53.1%</td></tr>
+          <tr><th scope="row">Missing form input labels</th><td>51.0%</td></tr>
+          <tr><th scope="row">Empty links</th><td>46.3%</td></tr>
+          <tr><th scope="row">Empty buttons</th><td>30.6%</td></tr>
+          <tr><th scope="row">Missing document language</th><td>13.5%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="curb-cut">
+      <h2 id="curb-cut">The curb-cut effect</h2>
+      <p>In the late 1960s and early ’70s, disabled students at UC Berkeley pushed the city for curb ramps. Some took sledgehammers to the curbs themselves. The ramps were for wheelchair users. Today parents with strollers, travelers with luggage, cyclists, and delivery workers use them every day.</p>
+      <p>That’s the curb-cut effect: design for the people at the edges, and everyone benefits. The web is full of curb cuts, like captions on muted videos, keyboard shortcuts, voice assistants, and high-contrast text you can still read in direct sun.</p>
+    </section>
+
+    <section aria-labelledby="spectrum">
+      <h2 id="spectrum">Disability isn’t only permanent</h2>
+      <p>Microsoft’s inclusive design toolkit shows the same limitation as permanent, temporary, or situational. People with one arm are a small group. People with one hand busy are everyone, sooner or later.</p>
+      <table>
+        <caption>Persona spectrum, from Microsoft Inclusive Design</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ability</th>
+            <th scope="col">Permanent</th>
+            <th scope="col">Temporary</th>
+            <th scope="col">Situational</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Touch</th><td>One arm</td><td>Arm injury</td><td>New parent</td></tr>
+          <tr><th scope="row">See</th><td>Blind</td><td>Cataract</td><td>Distracted driver</td></tr>
+          <tr><th scope="row">Hear</th><td>Deaf</td><td>Ear infection</td><td>Bartender</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="law">
+      <h2 id="law">It’s the law</h2>
+      <ul>
+        <li><strong>U.S. businesses:</strong> Since Robles, courts have applied the ADA to websites tied to physical businesses. Plaintiffs filed 3,117 website accessibility lawsuits in federal court in 2025, up 27% from 2024.</li>
+        <li><strong>U.S. governments:</strong> A 2024 Department of Justice rule requires state and local governments, public universities included, to meet WCAG 2.1 AA. Larger entities must comply by <time datetime="2027-04-26">April 2027</time>.</li>
+        <li><strong>European Union:</strong> Since <time datetime="2025-06-28">June 28, 2025</time>, the European Accessibility Act has required many digital products and services sold to EU consumers to be accessible. That includes companies based outside the EU.</li>
+      </ul>
+      <p>If you build for the web professionally, accessibility is part of the job.</p>
+    </section>
+
+    <section aria-labelledby="why-sources" class="sources">
+      <h2 id="why-sources">Sources</h2>
+      <ul>
+        <li><a href="https://www.w3.org/standards/webdesign/accessibility">W3C: Accessibility</a></li>
+        <li><a href="https://adasoutheast.org/legal/court/robles-v-dominos-pizza-llc/">ADA Southeast: Robles v. Domino’s Pizza LLC</a></li>
+        <li><a href="https://www.lflegal.com/2021/06/dominos-june-2021/">Lainey Feingold: Another Big Win in the Domino’s Pizza Accessibility Saga</a></li>
+        <li><a href="https://www.boia.org/blog/the-robles-v.-dominos-settlement-and-why-it-matters">BOIA: The Robles v. Domino’s Settlement</a></li>
+        <li><a href="https://www.cdc.gov/media/releases/2024/s0716-Adult-disability.html">CDC: Over 70 Million U.S. Adults Reported Having a Disability</a></li>
+        <li><a href="https://webaim.org/projects/million/">WebAIM: The WebAIM Million</a></li>
+        <li><a href="https://www.pbs.org/wgbh/americanexperience/features/they-took-sledgehammers-sidewalks-heres-why-curb-cut-effect/">PBS American Experience: The Curb Cut Effect</a></li>
+        <li><a href="https://inclusive.microsoft.design/">Microsoft Inclusive Design</a></li>
+        <li><a href="https://www.adatitleiii.com/2026/03/federal-court-website-accessibility-lawsuit-filings-bounce-back-in-2025/">Seyfarth Shaw: Website Accessibility Lawsuit Filings Bounce Back in 2025</a></li>
+        <li><a href="https://www.sog.unc.edu/blogs/coates-canons/deadlines-comply-ada-web-accessibility-requirements-extended-one-year">UNC School of Government: ADA Web Deadlines Extended by One Year</a></li>
+        <li><a href="https://www.twobirds.com/en/insights/2025/eu-accessibility-deadline--the-european-accessibility-act-comes-into-force">Bird &amp; Bird: The European Accessibility Act Comes into Force</a></li>
+      </ul>
+    </section>
   </main>
 
   <footer>
-    <p>Aidan Coughlin</p>
+    <p>Aidan Coughlin · <a href="../index.html">Class portal</a></p>
   </footer>
 </body>
 </html>

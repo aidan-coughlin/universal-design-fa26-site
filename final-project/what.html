@@ -24,11 +24,90 @@
   </header>
 
   <main id="main">
-    <h1>What</h1>
+    <h1>What is universal design?</h1>
+    <p class="lede">Building one thing that works for as many people as possible from the start, with no separate “accessible version” and no retrofits.</p>
+
+    <section aria-labelledby="terms">
+      <h2 id="terms">Three key terms</h2>
+      <dl>
+        <dt><dfn>Accessibility</dfn></dt>
+        <dd>Whether people with disabilities can perceive, understand, navigate, and interact with something. It’s a property you can measure against standards like WCAG.</dd>
+        <dt><dfn>Universal design</dfn></dt>
+        <dd>Designing a single product that the widest range of people can use without adaptation. The idea is closely tied to architect Ronald Mace.</dd>
+        <dt><dfn>Inclusive design</dfn></dt>
+        <dd>A process of designing with people who are excluded today, then extending what works to everyone. Microsoft puts it this way: accessibility is an attribute, and inclusive design is a method.</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="principles">
+      <h2 id="principles">The 7 principles of universal design</h2>
+      <p>A working group led by Ronald Mace at North Carolina State University wrote these principles in <time datetime="1997">1997</time>. They were written for buildings and products, but each one maps onto the web.</p>
+      <ol class="principles">
+        <li><h3>Equitable use</h3><p>Everyone gets the same site. No separate “accessible version.”</p></li>
+        <li><h3>Flexibility in use</h3><p>It works with a mouse, keyboard, touch, voice, and zoom.</p></li>
+        <li><h3>Simple and intuitive use</h3><p>Plain language, and navigation that stays in the same place on every page.</p></li>
+        <li><h3>Perceptible information</h3><p>Alt text for images, captions for video, and strong color contrast.</p></li>
+        <li><h3>Tolerance for error</h3><p>Form errors that explain how to fix them. A confirmation step before anything destructive.</p></li>
+        <li><h3>Low physical effort</h3><p>Fewer steps to finish a task, and no precise dragging required.</p></li>
+        <li><h3>Size and space for approach and use</h3><p>Tap targets big enough to hit, and layouts that work on any screen.</p></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="pour">
+      <h2 id="pour"><abbr title="Perceivable, Operable, Understandable, Robust">POUR</abbr></h2>
+      <p>WCAG groups every requirement under four principles. If content fails any one of them, someone gets locked out.</p>
+      <ul class="cards">
+        <li><h3>Perceivable</h3><p>Users can take in the content through at least one sense: alt text, captions, contrast.</p></li>
+        <li><h3>Operable</h3><p>Users can work every control: keyboard access, enough time, nothing that flashes.</p></li>
+        <li><h3>Understandable</h3><p>Users can follow the content and the interface: clear language, predictable behavior, helpful errors.</p></li>
+        <li><h3>Robust</h3><p>It works across browsers and assistive technology, now and later: valid, semantic HTML.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="wcag">
+      <h2 id="wcag">WCAG and its levels</h2>
+      <p>The <abbr title="World Wide Web Consortium">W3C</abbr> publishes the Web Content Accessibility Guidelines (WCAG), the standard that laws and courts point to. WCAG 2.2 is the current version. WCAG 3 is still a draft and years away from becoming a standard. Every success criterion is assigned a level.</p>
+      <table>
+        <caption>WCAG conformance levels</caption>
+        <thead>
+          <tr><th scope="col">Level</th><th scope="col">What it means</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A</th><td>The minimum. Failing these blocks some users completely.</td></tr>
+          <tr><th scope="row">AA</th><td>The usual target in law and industry. The 2024 ADA rule for U.S. governments requires it.</td></tr>
+          <tr><th scope="row">AAA</th><td>The highest level. It isn’t expected of whole sites, because some content can’t meet every criterion.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="at">
+      <h2 id="at">Assistive technology</h2>
+      <p>Assistive technology (<abbr title="assistive technology">AT</abbr>) sits between a person and the page. It reads the browser’s accessibility tree, which is built from your HTML, so your markup decides what AT can do.</p>
+      <dl>
+        <dt>Screen readers</dt>
+        <dd>JAWS, NVDA, and VoiceOver read the page aloud or to a braille display. They let users jump between headings, links, and landmarks.</dd>
+        <dt>Magnification and zoom</dt>
+        <dd>These enlarge part or all of the screen, so layouts have to hold up when scaled.</dd>
+        <dt>Keyboards and switches</dt>
+        <dd>These let people navigate with keys or one or two buttons instead of a mouse.</dd>
+        <dt>Voice control</dt>
+        <dd>Users say the name of a link or button to activate it. This only works if the visible label matches the element’s accessible name.</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="what-sources" class="sources">
+      <h2 id="what-sources">Sources</h2>
+      <ul>
+        <li><a href="https://universaldesign.ie/about-universal-design/the-7-principles">Centre for Excellence in Universal Design: The 7 Principles</a></li>
+        <li><a href="https://inclusive.microsoft.design/">Microsoft Inclusive Design</a></li>
+        <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">W3C WAI: WCAG 2 Overview</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG3/">W3C WAI: WCAG 3 Introduction</a></li>
+      </ul>
+    </section>
   </main>
 
   <footer>
-    <p>Aidan Coughlin</p>
+    <p>Aidan Coughlin · <a href="../index.html">Class portal</a></p>
   </footer>
 </body>
 </html>
